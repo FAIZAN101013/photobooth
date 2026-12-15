@@ -136,7 +136,30 @@ Object.keys(groups).forEach((type,i)=>{
 showEvent(0);
 eventField.addEventListener('change',()=>showEvent(Math.max(0,eventField.selectedIndex-1)));
 render();
-for(const id of ['keys','extra'])$(id).onchange=()=>{$(id==='keys'?'extra':'keys').checked=$(id).checked;refreshStrip()};
+const plan=$('plan');
+let optionalKeys=$('keys').checked;
+function syncPlan(){
+ const included=plan.value==='Premium';
+ for(const id of ['keys','extra']){
+  const box=$(id);
+  box.disabled=included;
+  box.checked=included||optionalKeys;
+  box.nextElementSibling.textContent=included?'Photo keychains included in Premium':id==='keys'?'Add custom photo keychains':'Add keychains to my brief';
+ }
+ document.querySelectorAll('[data-plan]').forEach(link=>{
+  const chosen=link.dataset.plan===plan.value;
+  link.toggleAttribute('data-selected',chosen);
+  link.firstChild.textContent=(chosen?'Selected · ':'Choose ')+link.dataset.plan+' ';
+ });
+ document.querySelector('output').textContent='';
+}
+for(const id of ['keys','extra'])$(id).onchange=()=>{optionalKeys=$(id).checked;syncPlan()};
+plan.onchange=syncPlan;
+document.querySelectorAll('[data-plan]').forEach(link=>link.onclick=()=>{
+ plan.value=link.dataset.plan;syncPlan();
+ plan.focus({preventScroll:true});
+});
+syncPlan();
 
 const frameNames=['Open-Air','B&W Glam','Roaming','Photography','Trading Cards','AI Portraits','360 Video','Scribble','Digital'];
 let page=0, lastEvent=null;
@@ -179,7 +202,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(fals
 const today=new Date();$('date').min=new Date(today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
 document.querySelector('#inquiry form').onsubmit=e=>{
  e.preventDefault();
- const text=['Stillparty event brief',eventField.value,service.value,$('city').value.trim(),$('date').value||'Flexible date','Photo keychains: '+($('keys').checked?'Yes':'No')].join('\n');
+ const text=['Stillparty event brief',eventField.value,service.value,'Package (sample pricing): '+plan.selectedOptions[0].textContent,$('city').value.trim(),$('date').value||'Flexible date','Photo keychains: '+($('keys').checked?'Yes':'No')].join('\n');
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));link.download='Stillparty-event-brief.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
  document.querySelector('output').textContent='Your brief is ready. No booking has been made.'
 };
