@@ -804,3 +804,13 @@ footer .credits p{font-size:14px;max-width:none}
 }
 
 header a.logo,footer .signoff a.logo{color:#fff;transition:none}
+#ideas-0 img{object-position:50% 39%}
+@media(min-width:761px){
+ #ideas-0 .spread{background:#201814}
+ #ideas-0 .spread img{left:auto;width:76%;object-position:50% 38%;mask-image:linear-gradient(90deg,transparent,#000 38%)}
+ #ideas-0 .spread:before{background:linear-gradient(90deg,#160e0b77,#160e0b66 42%,transparent 68%)}
+}
+@media(max-width:760px){
+ #ideas-0 .spread img{object-position:center top;height:88%}
+ #ideas-0 .spread:before{background:linear-gradient(transparent 20%,#1c120d33 34%,#1c120df5 76%)}
+}

@@ -49,13 +49,13 @@ function Catalog({services,groups,event,choose}){
  <div role="group" aria-label="Browse by style">{options.map(f=><button key={f} aria-pressed={f===filter} onClick={()=>setFilter(f)}><span className="full-style">{f}</span><span className="short-style">{({"All experiences":"All","On the move":"Motion","Creative effects":"Effects"})[f]||f}</span></button>)}</div><span aria-live="polite">{items.length} experiences</span></div>
  <div className={story?"proofs story-frames":"proofs"}>{items.map((i,n)=>{
  const tile=<button className="proof" aria-haspopup="dialog" onClick={()=>{setActive(i);modal.current.showModal();modal.current.scrollTop=0}} aria-label={'View '+services[i][0]+(story?'. '+story[n]:'')}>
- <span className="photo"><img src={(i===0?'open-air.jpg':'experience-'+i+'.webp')} alt="" width="414" height="414"/></span>
+ <span className="photo"><img src={(i===0?'open-air.jpg':i===3?'scene-masquerade.jpg':'experience-'+i+'.webp')} alt="" width="414" height="414"/></span>
  <span className="title"><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span>{titles[i]}</span>{story&&<span className="frame-copy">{story[n]}</span>}</button>;
  return reduced?<div key={i}>{tile}</div>:<FadeContent key={filter+i} duration={0.42} initialOpacity={0.85} delay={n%3*.055} threshold={0.01}>{tile}</FadeContent>
  })}</div>
  <dialog ref={modal} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}}} aria-labelledby="detail-title" onClick={e=>{if(e.target===modal.current)modal.current.close()}}>
  <div className="detail"><button className="dismiss" aria-label="Close details" onClick={()=>modal.current.close()}>×</button>
- {active!==null&&<><img alt="" src={(active===0?'open-air.jpg':'experience-'+active+'.webp')}/><div><div className="browse"><button aria-label="Previous experience" onClick={()=>step(-1)}>←</button><span>{items.indexOf(active)+1} / {items.length}</span><button aria-label="Next experience" onClick={()=>step(1)}>→</button></div><h3 aria-live="polite" id="detail-title">{services[active][0]}</h3><p>{services[active][1]}</p><button className="cta" onClick={()=>{modal.current.close();choose(active)}}>Add to event brief</button></div></>}
+ {active!==null&&<><img alt="" src={(active===0?'open-air.jpg':active===3?'scene-masquerade.jpg':'experience-'+active+'.webp')}/><div><div className="browse"><button aria-label="Previous experience" onClick={()=>step(-1)}>←</button><span>{items.indexOf(active)+1} / {items.length}</span><button aria-label="Next experience" onClick={()=>step(1)}>→</button></div><h3 aria-live="polite" id="detail-title">{services[active][0]}</h3><p>{services[active][1]}</p><button className="cta" onClick={()=>{modal.current.close();choose(active)}}>Add to event brief</button></div></>}
  </div></dialog></>
 }
 window.drawCatalog=(services,groups,event,choose)=>root.render(<Catalog key={event||'all'} {...{services,groups,event,choose}}/>);

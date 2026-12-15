@@ -21,7 +21,7 @@ for(const [title,ids] of Object.entries(families)){
   const button=document.createElement('button');
   button.type='button';
   button.setAttribute('aria-haspopup','dialog');
-  button.innerHTML='<img src="'+(id===0?'open-air.jpg':'experience-'+id+'.webp')+'" alt="">'+services[id][0];
+  button.innerHTML='<img src="'+(id===0?'open-air.jpg':id===3?'scene-masquerade.jpg':'experience-'+id+'.webp')+'" alt="">'+services[id][0];
   button.onclick=()=>{
    toggle(false);
    (matchMedia('(max-width:760px)').matches?menu:browse).focus({preventScroll:true});
@@ -88,7 +88,7 @@ function render(type){
   (eventField.value?service:eventField).focus({preventScroll:true});
  });
 }
-const eventArt=['reception','team','launch','dance'];
+const eventArt=['newlyweds','colleagues','launch','celebration'];
 const eventIdeas=[
  'You sneak away for a portrait together. By the third flash, the whole wedding party has squeezed in.',
  'The team finally meets in person. Our roaming booth comes to their table while everyone’s still catching up.',
@@ -161,7 +161,7 @@ function refreshStrip(browse=false){
   const i=order[page*3+n];
   if(button.dataset.index!==String(i)){
    button.dataset.index=i;
-   button.firstChild.src=(i===0?'open-air.jpg':'experience-'+i+'.webp');
+   button.firstChild.src=(i===0?'open-air.jpg':i===3?'scene-masquerade.jpg':'experience-'+i+'.webp');
    button.lastChild.textContent=frameNames[i];
    button.setAttribute('aria-label','Choose '+services[i][0]);
   }
@@ -292,7 +292,7 @@ if(window.flatpickr){
 }
 
 
-const guideImages=['booth.webp','experience-3.webp','scene-reception.jpg','prints.webp'];
+const guideImages=['booth.webp','scene-camera.jpg','scene-reception.jpg','scene-shore.jpg'];
 const guidePhoto=document.querySelector('#faq img');
 document.querySelectorAll('#faq details').forEach((row,i)=>{
  row.addEventListener('toggle',()=>{
