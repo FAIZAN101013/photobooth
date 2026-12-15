@@ -325,3 +325,50 @@ document.querySelectorAll('#faq details').forEach((row,i)=>{
    guidePhoto.animate([{opacity:.55,transform:'scale(1.04)'},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'ease-out'});
  });
 });
+
+// Compare one package at a time on small screens.
+const phonePricing=matchMedia('(max-width:760px)');
+const priceCards=[...document.querySelectorAll('.plans article')];
+const priceTabs=document.createElement('div');
+priceTabs.className='price-tabs';
+priceTabs.setAttribute('role','tablist');
+priceTabs.setAttribute('aria-label','Compare packages');
+document.querySelector('.plans').before(priceTabs);
+let visiblePlan=plan.selectedIndex>0?plan.selectedIndex-1:1;
+function showPrice(index){
+ visiblePlan=index;
+ priceCards.forEach((card,i)=>{
+  const tab=priceTabs.children[i],active=i===index;
+  tab.setAttribute('aria-selected',String(active));
+  tab.tabIndex=active?0:-1;
+  card.hidden=phonePricing.matches&&!active;
+  if(phonePricing.matches){
+   card.setAttribute('role','tabpanel');
+   card.setAttribute('aria-labelledby',tab.id);
+  }else{
+   card.removeAttribute('role');
+   card.removeAttribute('aria-labelledby');
+  }
+ });
+}
+priceCards.forEach((card,i)=>{
+ const tab=document.createElement('button');
+ tab.type='button';
+ tab.id='price-tab-'+i;
+ card.id='price-panel-'+i;
+ tab.textContent=card.querySelector('h3').textContent;
+ tab.setAttribute('role','tab');
+ tab.setAttribute('aria-controls',card.id);
+ tab.onclick=()=>showPrice(i);
+ tab.onkeydown=e=>{
+  const n=priceCards.length;
+  const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+  if(next===undefined)return;
+  e.preventDefault();showPrice(next);priceTabs.children[next].focus();
+ };
+ priceTabs.append(tab);
+ card.querySelector('a').addEventListener('click',()=>showPrice(i));
+});
+plan.addEventListener('change',()=>showPrice(plan.selectedIndex?plan.selectedIndex-1:1));
+phonePricing.addEventListener('change',()=>showPrice(visiblePlan));
+showPrice(visiblePlan);
