@@ -161,7 +161,7 @@ function refreshStrip(browse=false){
   const i=order[page*3+n];
   if(button.dataset.index!==String(i)){
    button.dataset.index=i;
-   button.firstChild.src='experience-'+i+'.webp';
+   button.firstChild.src=(i===0?'open-air.jpg':'experience-'+i+'.webp');
    button.lastChild.textContent=frameNames[i];
    button.setAttribute('aria-label','Choose '+services[i][0]);
   }
