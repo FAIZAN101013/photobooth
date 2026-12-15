@@ -1,0 +1,15 @@
+{
+  "name": "Stillparty Design Kit",
+  "id": "1598230408511720661",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
+}

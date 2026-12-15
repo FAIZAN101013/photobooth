@@ -1,0 +1,18 @@
+:root {
+  --sp-paper: #FAF8F3;
+  --sp-ink: #241F1B;
+  --sp-wine: #891E2E;
+  --sp-coral: #FF725E;
+  --sp-rule: #D7D0C4;
+  --sp-footer: #1C1917;
+  --sp-cream: #FFF4E4;
+  --sp-merlot: #50101C;
+  --sp-hero: 120px;
+  --sp-heading: 80px;
+  --sp-display: 56px;
+  --sp-question: 24px;
+  --sp-lead: 20px;
+  --sp-body: 16px;
+  --sp-control: 15px;
+  --sp-caption: 13px;
+}
